@@ -184,6 +184,30 @@
       "Ha! Best night ever! Same time tomorrow?",
       "You kept up the whole time. I'm impressed."
     ],
+    "firstDate": [
+      "Our first date feels like a match that went to the final round.",
+      "I'll keep this evening among my memories of the arena.",
+      "You made our evening feel electric tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring another contest to win.",
+      "This first date will stay with me like a perfect move in the final round.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a match that went to the final round.",
+      "You made tonight feel electric, and I liked that.",
+      "Next round is on me if you keep up."
+    ],
+    "streakRecord": [
+      "{streak} passes! The arena is cheering.",
+      "A new best of {streak}; the Blade Arena itself saw it.",
+      "You held the rhythm for {streak}. That was champion work.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The arena is cheering.",
+      "That {streak}-pass streak belongs in a story about the arena.",
+      "You made {streak} in a row feel like a duel won with perfect timing.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; next round is on me if you keep up."
+    ],
     "missed": [
       "{hours} hours, hotshot! I got bored enough to sharpen everything twice.",
       "Look who's back. I totally didn't check the door every five minutes.",

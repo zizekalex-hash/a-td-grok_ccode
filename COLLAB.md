@@ -19,6 +19,31 @@ left or needed.
 
 ## Notes
 
+### 2026-12-10 (drill XP controls and Court memories) · Codex
+
+The user asked for resettable Recitation XP and more excitement in the Court.
+
+- `Drill.tsx` now shows XP within the current level and the amount left to the
+  next level, with separate confirmed resets for Recitation and Recall.
+  `engine.ts` saves a reset immediately; resetting Recitation also returns Wake
+  Core strength to level 1. `reciteDaily.ts` tracks XP gained per day, rolls the
+  current total over at local midnight or wake, and keeps the last six days;
+  the History tab shows the log and today's summary appears by the bars. The
+  backup includes this daily XP file automatically.
+- `courtgame.ts` gives the first completed date its own notice and dialogue.
+  At each new best streak that reaches a multiple of the configurable
+  `court.recordStreakStep` (5 by default), the watching queen celebrates it.
+  `CourtHud.tsx` shows the passes she remembers and the best Court streak.
+- `config.ts`/`config.json`, `talk.ts` and all 11 queen talk files add the two
+  moments with 10 personalized lines per queen. No `CourtSave` fields changed.
+  The README and `GROK_TALK.md` describe the new behavior and placeholders.
+- Checked: `git diff --check`, the edited JSON files parse, TypeScript check,
+  and ESLint on changed TS/TSX files. The test suite and APK build were not run;
+  Claude's private workflow owns the APK build and signing.
+- The user confirmed the level cap stays at 99. The work is on the public
+  `grok/next` handoff branch; Claude should run the handoff checks and phone
+  review before shipping.
+
 ### 2026-11-21 (picture art for portraits) · Claude
 
 The owner showed dark-violet, gold-filigree realistic queen art "for appearance" and asked to mix it with the current Court, discarding nothing. Done as an optional layer: `court/artwork.ts` (pure, tested: `cleanArt`, `loadArts`, `artFrame`, `artSvg`), `court/artkeep.ts` (kept in `azshara-court-art-v1`, `readArtFile` makes it 720 px jpeg), `portrait.ts` `setArt/artOf` (`queenPortrait`/`youPortrait` return the picture's SVG, with the drawn portrait under it when mix < 1), a **Picture** tab in `Atelier.tsx`. No images are in the repo. Checked in a browser with the owner's image at 390x844 and 360x640 (kept 264 KB, framing, mix, remove). Not done: real 3D models, a blinking picture; map bodies stay drawn.

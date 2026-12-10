@@ -20,6 +20,7 @@ import {
   type TextFolder,
 } from "@/game/store";
 import { coreDamageMultiplier, coreLevel, type SkillKey } from "@/game/recite";
+import { recordDailySkillXp } from "@/game/reciteDaily";
 import {
   cooldownMultiplier,
   damageMultiplier,
@@ -489,6 +490,15 @@ export function grantSkillXp(key: SkillKey, xp: number) {
   if (xp <= 0) return;
   const skills = useGame.getState().skills;
   useGame.setState({ skills: { ...skills, [key]: skills[key] + xp } });
+  recordDailySkillXp(key, xp);
+  schedulePersist();
+}
+
+/** Clears one drill skill's XP and saves the change. */
+export function resetSkillXp(key: SkillKey) {
+  const skills = useGame.getState().skills;
+  if (skills[key] <= 0) return;
+  useGame.setState({ skills: { ...skills, [key]: 0 } });
   schedulePersist();
 }
 

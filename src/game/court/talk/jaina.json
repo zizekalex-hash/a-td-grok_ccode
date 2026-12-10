@@ -180,6 +180,30 @@
       "That was lovely. Really lovely. Same time tomorrow?",
       "Fair winds home. I'll be thinking about tonight."
     ],
+    "firstDate": [
+      "Our first date feels like a sunset over Kul Harbor.",
+      "I'll keep this evening among my memories of the harbor.",
+      "You made our evening feel brilliant tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring a spell for the sea.",
+      "This first date will stay with me like a tide returning to shore.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a sunset over Kul Harbor.",
+      "You made tonight feel brilliant, and I liked that.",
+      "Next time, I'll bring a map."
+    ],
+    "streakRecord": [
+      "{streak} passes! The harbor lights saw it.",
+      "A new best of {streak}; Kul Harbor itself saw it.",
+      "You held the rhythm for {streak}. That was clever work.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The harbor lights saw it.",
+      "That {streak}-pass streak belongs in a story about the harbor.",
+      "You made {streak} in a row feel like a spell cast at just the right moment.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; next time, I'll bring a map."
+    ],
     "missed": [
       "{hours} hours! I watched every ship come in. None were you.",
       "You're back. I- I didn't wait at the dock. Much.",

@@ -186,6 +186,30 @@
       "That was the loveliest dream I've ever had awake.",
       "Sleep well. I'll find you in it."
     ],
+    "firstDate": [
+      "Our first date feels like a moonlit cloud.",
+      "I'll keep this evening among my my dreams memories.",
+      "You made the my dreams feel peaceful tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring a walk through the dreamfield.",
+      "This first date will stay with me like a star finding its place.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a moonlit cloud.",
+      "You made tonight feel peaceful, and I liked that.",
+      "I'll meet you in the next dream."
+    ],
+    "streakRecord": [
+      "{streak} passes! The dream remembers.",
+      "A new best of {streak}; the Void itself saw it.",
+      "You held the rhythm for {streak}. Your focus flowed like moonlight.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The dream remembers.",
+      "That {streak}-pass streak belongs in a story about my dreams.",
+      "You made {streak} in a row feel like a quiet silver stream.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; i'll meet you in the next dream."
+    ],
     "missed": [
       "I dreamed of you for {hours} hours. You were never quite there.",
       "You're real again. The dreams were lonely.",

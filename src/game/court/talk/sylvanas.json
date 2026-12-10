@@ -179,6 +179,30 @@
       "That was... nice. Don't tell anyone.",
       "Go. Come back tomorrow. If you want."
     ],
+    "firstDate": [
+      "Our first date feels like a night watch without the usual boredom.",
+      "I'll keep this evening among my memories of the spire.",
+      "You made our evening feel unexpected tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring a longer walk than I planned.",
+      "This first date will stay with me like an arrow landing exactly where it should.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a night watch without the usual boredom.",
+      "You made tonight feel unexpected, and I liked that.",
+      "Don't make me admit I enjoyed this."
+    ],
+    "streakRecord": [
+      "{streak} passes! The spire saw everything.",
+      "A new best of {streak}; Windrunner Spire itself saw it.",
+      "You held the rhythm for {streak}. I was almost impressed.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The spire saw everything.",
+      "That {streak}-pass streak belongs in a story about the spire.",
+      "You made {streak} in a row feel like a clean shot through the dark.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; don't make me admit I enjoyed this."
+    ],
     "missed": [
       "{hours} hours. I didn't notice. I counted, but I didn't notice.",
       "Back. Good. The spire was quieter than I like.",

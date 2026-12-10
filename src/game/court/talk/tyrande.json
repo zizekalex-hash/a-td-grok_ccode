@@ -178,6 +178,30 @@
       "Dance with me again when the moon is full.",
       "Go in peace, little hunter. Return soon."
     ],
+    "firstDate": [
+      "Our first date feels like a quiet walk beneath the moon.",
+      "I'll keep this evening among my memories of the Moon Temple.",
+      "You made our evening feel serene tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring another moonlit walk.",
+      "This first date will stay with me like a silver arrow finding its mark.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a quiet walk beneath the moon.",
+      "You made tonight feel serene, and I liked that.",
+      "Find me again beneath the full moon."
+    ],
+    "streakRecord": [
+      "{streak} passes! The moon bore witness.",
+      "A new best of {streak}; the Moon Temple itself saw it.",
+      "You held the rhythm for {streak}. Your patience was steady.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The moon bore witness.",
+      "That {streak}-pass streak belongs in a story about the Moon Temple.",
+      "You made {streak} in a row feel like a still lake under starlight.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; find me again beneath the full moon."
+    ],
     "missed": [
       "{hours} hours. I prayed to Elune for your return.",
       "The moon rose without you. It looked lonely. So did I.",

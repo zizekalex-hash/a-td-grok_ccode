@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Lock, LockOpen, X } from "lucide-react";
 import { CONFIG } from "@/game/config";
-import { flashToast, grantSkillXp } from "@/game/engine";
+import { flashToast, grantSkillXp, resetSkillXp } from "@/game/engine";
 import { sectorWords } from "@/game/reader";
 import {
   coreDamageMultiplier,
@@ -13,6 +13,12 @@ import {
   xpForLevel,
   type SkillKey,
 } from "@/game/recite";
+import {
+  dailySkillXpSnapshot,
+  emptyDailySkillXpSnapshot,
+  refreshDailySkillXp,
+  subscribeDailySkillXp,
+} from "@/game/reciteDaily";
 import { useGame } from "@/game/store";
 import { RepsTab } from "@/components/game/RepsTab";
 import { RepsHistory } from "@/components/game/RepsHistory";
@@ -20,6 +26,7 @@ import { ReadTab } from "@/components/game/ReadTab";
 import { RehearseTab } from "@/components/game/RehearseTab";
 import { LegionTab } from "@/components/game/LegionTab";
 import { PostureChip, PosturesTab } from "@/components/game/PosturesTab";
+import { Confirm } from "@/components/game/Confirm";
 import { ThemeButton } from "@/components/game/ThemePicker";
 import { MonitorButton, SoundMonitor } from "@/components/game/SoundMonitor";
 import { rehearseState, rehearseUpdate, subscribeRehearse } from "@/game/rehearseRun";
@@ -66,24 +73,143 @@ function CoreLine() {
 }
 
 function SkillBar({ skill }: { skill: SkillKey }) {
+  const [confirmReset, setConfirmReset] = useState(false);
   const xp = useGame((s) => s.skills[skill]);
   const level = levelForXp(xp);
   const floor = xpForLevel(level);
   const next = level >= 99 ? floor : xpForLevel(level + 1);
   const pct = next > floor ? Math.min(100, ((xp - floor) / (next - floor)) * 100) : 100;
   const name = SKILLS.find((s) => s.key === skill)?.name ?? skill;
+  const intoLevel = Math.max(0, Math.floor(xp - floor));
+  const toNext = Math.max(0, next - Math.floor(xp));
   return (
     <div className="mt-2">
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="font-display text-xs tracking-[0.12em] text-fg uppercase">{name}</p>
-        <p className="font-display text-xs text-gold">
-          Level {level} · {Math.floor(xp).toLocaleString()} XP
-        </p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-baseline gap-2">
+          <p className="font-display text-xs tracking-[0.12em] text-fg uppercase">{name}</p>
+          <p className="font-display text-xs text-gold">Level {level}</p>
+        </div>
+        {xp > 0 && (
+          <button
+            type="button"
+            className="btn btn-tab !px-2 !py-1 text-[0.65rem]"
+            onClick={() => setConfirmReset(true)}
+            aria-label={`Reset ${name} XP`}
+          >
+            Reset XP
+          </button>
+        )}
       </div>
-      <div className="meter mt-1" role="meter" aria-label={`${name} progress`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+      <p className="mt-0.5 text-[0.68rem] text-muted">
+        {level >= 99
+          ? `${Math.floor(xp).toLocaleString()} total XP · level cap reached`
+          : `${intoLevel.toLocaleString()} / ${(next - floor).toLocaleString()} XP this level · ${toNext.toLocaleString()} to next · ${Math.floor(xp).toLocaleString()} total`}
+      </p>
+      <div className="meter mt-1" role="meter" aria-label={`${name}, level ${level} progress`} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
         <span style={{ width: `${pct}%` }} />
       </div>
+      {confirmReset && (
+        <Confirm
+          text={
+            skill === "recitation"
+              ? `Reset ${Math.floor(xp).toLocaleString()} Recitation XP? Its level and Wake Core damage will return to level 1. Today's daily XP log will keep its total. This cannot be undone.`
+              : `Reset ${Math.floor(xp).toLocaleString()} Recall XP? Its level will return to level 1. Today's daily XP log will keep its total. This cannot be undone.`
+          }
+          yes="Reset XP"
+          no="Keep it"
+          onYes={() => {
+            resetSkillXp(skill);
+            setConfirmReset(false);
+            flashToast(`${name} XP reset`);
+          }}
+          onNo={() => setConfirmReset(false)}
+        />
+      )}
     </div>
+  );
+}
+
+/** Formats a saved local date for the XP log. */
+function dailyDateLabel(date: string): string {
+  if (!date) return "Today";
+  const [year, month, day] = date.split("-").map(Number);
+  const local = new Date(year!, month! - 1, day!, 12);
+  return local.toLocaleDateString(undefined, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    ...(year !== new Date().getFullYear() ? { year: "numeric" as const } : {}),
+  });
+}
+
+/** Shows today's XP total beside the lifetime level bars. */
+function DailyXpSummary() {
+  const daily = useSyncExternalStore(
+    subscribeDailySkillXp,
+    dailySkillXpSnapshot,
+    emptyDailySkillXpSnapshot,
+  );
+  const total = Math.floor(daily.recitation + daily.recall);
+  return (
+    <p className="mt-1 flex flex-wrap justify-between gap-x-2 text-[0.65rem] text-muted">
+      <span>Today · {dailyDateLabel(daily.date)}</span>
+      <span className="text-gold">+{total.toLocaleString()} XP · daily log in History</span>
+    </p>
+  );
+}
+
+/** Lists XP earned today and on the six previous local days. */
+function DailyXpHistory() {
+  const daily = useSyncExternalStore(
+    subscribeDailySkillXp,
+    dailySkillXpSnapshot,
+    emptyDailySkillXpSnapshot,
+  );
+  return (
+    <section className="mb-4 rounded-md border border-cyan/25 p-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <h3 className="font-display text-xs tracking-[0.12em] text-cyan uppercase">Daily XP log</h3>
+        <p className="text-xs text-muted">Today · {dailyDateLabel(daily.date)}</p>
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2">
+        {(["recitation", "recall"] as const).map((skill) => (
+          <div key={skill} className="rounded border border-cyan/15 p-2">
+            <p className="text-[0.65rem] text-muted">
+              {SKILLS.find((item) => item.key === skill)?.name}
+            </p>
+            <p className="font-display text-sm text-gold">
+              +{Math.floor(daily[skill]).toLocaleString()} XP
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[0.65rem] tracking-wider text-muted uppercase">Recent days</p>
+      {daily.history.length ? (
+        <ul className="mt-1 divide-y divide-cyan/10">
+          {daily.history.map((day) => (
+            <li
+              key={day.date}
+              className="grid gap-0.5 py-1 min-[400px]:grid-cols-[5.5rem_1fr] min-[400px]:items-baseline"
+            >
+              <time className="text-xs text-fg" dateTime={day.date}>
+                {dailyDateLabel(day.date)}
+              </time>
+              <span className="text-[0.65rem] text-muted">
+                Recitation +{Math.floor(day.recitation).toLocaleString()} · Recall +
+                {Math.floor(day.recall).toLocaleString()} XP
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-1 text-xs text-muted">
+          Completed days will appear here after the next local midnight.
+        </p>
+      )}
+      <p className="mt-2 text-[0.65rem] text-muted">
+        Daily totals start fresh at local midnight. Lifetime XP and levels stay until you reset a skill.
+      </p>
+    </section>
   );
 }
 
@@ -144,6 +270,18 @@ export function DrillPanel() {
     window.addEventListener("azshara-drill-tab", go);
     return () => window.removeEventListener("azshara-drill-tab", go);
   });
+  // A new local day begins when the app returns after sleep or the background.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") refreshDailySkillXp();
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
   // Rehearse locked: only the phrase screen lit, the rest dimmed (as in a cinema).
   const rehearse = useSyncExternalStore(subscribeRehearse, rehearseState, rehearseState);
   const locked = rehearse.settings.locked;
@@ -197,6 +335,7 @@ export function DrillPanel() {
                 <CoreLine />
               </>
             )}
+            <DailyXpSummary />
 
             {/* A posture being timed: its time on every tab. */}
             {tab !== "postures" && <PostureChip open={() => setTab("postures")} />}
@@ -237,7 +376,16 @@ export function DrillPanel() {
             </div>
           ) : tab === "reps" || tab === "history" || tab === "read" ? (
             <div className="mt-4">
-              {tab === "reps" ? <RepsTab /> : tab === "read" ? <ReadTab /> : <RepsHistory />}
+              {tab === "reps" ? (
+                <RepsTab />
+              ) : tab === "read" ? (
+                <ReadTab />
+              ) : (
+                <>
+                  <DailyXpHistory />
+                  <RepsHistory />
+                </>
+              )}
             </div>
           ) : (
             <>

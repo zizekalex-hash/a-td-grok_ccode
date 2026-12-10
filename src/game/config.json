@@ -1965,7 +1965,7 @@
     }
   },
   "court": {
-    "_about": "Court: a small world you walk by tapping. Each place trains one skill in the Fire style and one in the Water style, by reciting random phrases from your texts to the beat: words light up one at a time (wordMs each, changeable in play), the whole phrase shows below, and when the words finish the pass waits for a tap, which completes it (a repetition) and starts the next pass at once (lower wordMs to read faster). A round is phrasesPerRound phrases of repsPerPhrase passes each (both changeable in play); after the last, the round is complete and you can start another or leave. A repetition earns xp.perLetter for every letter, xp.perWord for every word and xp.perRep; finishing all repsPerPhrase passes of a phrase adds xp.phrasePerWord for every word. A streak of counted passes multiplies it by 1 + streakStep for each pass after the first, up to streakMax. Each pass also pays goldPerWord for every word, times the place's goldMult. Skill levels follow RuneScape's curve to 99. Queens grow fond of you as you recite where they can see, more in their element; gifts and dates help; each tier in affectionTiers needs that much affection. A queen's look draws her portrait: skin, hair (long, flowing, bun or ponytail), eyes (open, glow or closed), ears (round or elf), horns (a colour, or empty for none), headpiece (crown, voidcrown, tiara, circlet, hood or none), accent (dress and jewels), bg (two background colours) and marking (moon, tattoo, runes, beauty or empty); optional sheen (hair highlight), shadow (eyeshadow) and lips (lipstick). A queen's need is the level (in a skill, or total) before she will do more than say hello. The world has regions (court.regions), each with its own map and a start; places with a gate take you to another region's gate, if you meet its need.",
+    "_about": "Court: a small world you walk by tapping. Each place trains one skill in the Fire style and one in the Water style, by reciting random phrases from your texts to the beat: words light up one at a time (wordMs each, changeable in play), the whole phrase shows below, and when the words finish the pass waits for a tap, which completes it (a repetition) and starts the next pass at once (lower wordMs to read faster). A round is phrasesPerRound phrases of repsPerPhrase passes each (both changeable in play); after the last, the round is complete and you can start another or leave. A repetition earns xp.perLetter for every letter, xp.perWord for every word and xp.perRep; finishing all repsPerPhrase passes of a phrase adds xp.phrasePerWord for every word. A streak of counted passes multiplies it by 1 + streakStep for each pass after the first, up to streakMax. A watching queen celebrates a new best streak at each multiple of recordStreakStep passes. Each pass also pays goldPerWord for every word, times the place's goldMult. Skill levels follow RuneScape's curve to 99. Queens grow fond of you as you recite where they can see, more in their element; gifts and dates help; each tier in affectionTiers needs that much affection. A queen's look draws her portrait: skin, hair (long, flowing, bun or ponytail), eyes (open, glow or closed), ears (round or elf), horns (a colour, or empty for none), headpiece (crown, voidcrown, tiara, circlet, hood or none), accent (dress and jewels), bg (two background colours) and marking (moon, tattoo, runes, beauty or empty); optional sheen (hair highlight), shadow (eyeshadow) and lips (lipstick). A queen's need is the level (in a skill, or total) before she will do more than say hello. The world has regions (court.regions), each with its own map and a start; places with a gate take you to another region's gate, if you meet its need.",
     "wordMs": 900,
     "wordMsMin": 300,
     "wordMsMax": 3000,
@@ -2061,6 +2061,7 @@
     },
     "streakStep": 0.1,
     "streakMax": 2,
+    "recordStreakStep": 5,
     "goldPerWord": 1,
     "watchedBonus": 0.25,
     "affection": {
@@ -2931,6 +2932,12 @@
             "That was perfect. Same time tomorrow?",
             "I'll be humming your words all night."
           ],
+          "firstDate": [
+            "Our first date feels like golden lamplight."
+          ],
+          "streakRecord": [
+            "{streak} passes! The inn is cheering for you."
+          ],
           "missed": [
             "{hours} hours! I kept your seat warm the whole time. Don't you dare do that again.",
             "There you are. I set out two cups every night, just in case."
@@ -3019,6 +3026,12 @@
           "dateEnd": [
             "Best picnic in a thousand years.",
             "Come back when the roses open. I'll be waiting."
+          ],
+          "firstDate": [
+            "Our first date feels like a first spring bloom."
+          ],
+          "streakRecord": [
+            "{streak} passes! The garden is blooming for you."
           ],
           "missed": [
             "{hours} hours apart. Even the roses drooped.",
@@ -3109,6 +3122,12 @@
             "That was the most beautiful dream.",
             "Visit me again tonight. In your sleep, if you like."
           ],
+          "firstDate": [
+            "Our first date feels like a moonlit cloud."
+          ],
+          "streakRecord": [
+            "{streak} passes! The dream remembers."
+          ],
           "missed": [
             "I dreamed of you for {hours} hours. You were never quite there.",
             "You're real again. The dreams were lonely."
@@ -3198,6 +3217,12 @@
             "You didn't scream once. I'm impressed.",
             "Same time tomorrow. Don't be late."
           ],
+          "firstDate": [
+            "Our first date feels like a dragon's challenge."
+          ],
+          "streakRecord": [
+            "{streak} passes! even the mine was impressed."
+          ],
           "missed": [
             "{hours} hours. I almost came looking. Almost.",
             "Back at last. My hoard felt empty without you. Don't flatter yourself."
@@ -3286,6 +3311,12 @@
           "dateEnd": [
             "You have pleased your queen.",
             "Return tomorrow. That is not a request."
+          ],
+          "firstDate": [
+            "Our first date feels like a royal ball beneath the tide."
+          ],
+          "streakRecord": [
+            "{streak} passes! The court shall hear of it."
           ],
           "missed": [
             "{hours} hours without an audience. Unacceptable. ...I noticed.",
@@ -3396,6 +3427,12 @@
             "Even eternity felt short tonight.",
             "Come back to the dark soon. I will be waiting."
           ],
+          "firstDate": [
+            "Our first date feels like a secret dream."
+          ],
+          "streakRecord": [
+            "{streak} passes! The shadows saw it first."
+          ],
           "missed": [
             "{hours} hours. The void counted each one, whispering your name.",
             "Back from the light? It never keeps you like I do."
@@ -3484,6 +3521,12 @@
           "dateEnd": [
             "Best sunset I've ever had.",
             "Come sail with me again. Soon."
+          ],
+          "firstDate": [
+            "Our first date feels like a sunset over Kul Harbor."
+          ],
+          "streakRecord": [
+            "{streak} passes! The harbor lights saw it."
           ],
           "missed": [
             "{hours} hours! I watched every ship come in. None were you.",
@@ -3574,6 +3617,12 @@
             "The moon will remember tonight. So will I.",
             "Dance with me again when the moon is full."
           ],
+          "firstDate": [
+            "Our first date feels like a quiet walk beneath the moon."
+          ],
+          "streakRecord": [
+            "{streak} passes! The moon bore witness."
+          ],
           "missed": [
             "{hours} hours. I prayed to Elune for your return.",
             "The moon rose without you. It looked lonely. So did I."
@@ -3662,6 +3711,12 @@
           "dateEnd": [
             "That was... not bad. Come back tomorrow night.",
             "You stayed till dawn. Nobody does that."
+          ],
+          "firstDate": [
+            "Our first date feels like a night watch without the usual boredom."
+          ],
+          "streakRecord": [
+            "{streak} passes! The spire saw everything."
           ],
           "missed": [
             "{hours} hours. I didn't notice. I counted, but I didn't notice.",
@@ -3752,6 +3807,12 @@
             "Not a single burn. I'm impressed.",
             "Come back when the forge is hottest."
           ],
+          "firstDate": [
+            "Our first date feels like a slow flame in a dark forge."
+          ],
+          "streakRecord": [
+            "{streak} passes! The forge remembers."
+          ],
           "missed": [
             "{hours} hours without you. The forge nearly went out.",
             "There you are. I was about to melt something in protest."
@@ -3840,6 +3901,12 @@
           "dateEnd": [
             "Best night out all season.",
             "Same time after the next fight?"
+          ],
+          "firstDate": [
+            "Our first date feels like a match that went to the final round."
+          ],
+          "streakRecord": [
+            "{streak} passes! The arena is cheering."
           ],
           "missed": [
             "{hours} hours, hotshot! I got bored enough to sharpen everything twice.",

@@ -665,6 +665,15 @@ function YourStory({ q, v }: { q: QueenKey; v: CourtView }) {
         · {v.save.dates[q]} date{v.save.dates[q] === 1 ? "" : "s"} · {v.save.given[q]} gift
         {v.save.given[q] === 1 ? "" : "s"}
       </p>
+      <p className="mt-0.5 text-xs text-muted">
+        {v.save.devotion[q] > 0
+          ? `She remembers ${v.save.devotion[q].toLocaleString()} passes recited for her`
+          : "She is waiting for the first pass recited for her"}
+        {" · "}
+        {v.save.stats.bestStreak > 0
+          ? `your best Court streak is ${v.save.stats.bestStreak.toLocaleString()}`
+          : "your first Court record is waiting"}
+      </p>
       {rumor && <p className="mt-0.5 italic">The town says: {rumor.text}</p>}
     </div>
   );

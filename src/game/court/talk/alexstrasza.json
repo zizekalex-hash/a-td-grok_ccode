@@ -180,6 +180,30 @@
       "Thank you for tonight. I feel twice as alive.",
       "Go gently. Come back with the morning."
     ],
+    "firstDate": [
+      "Our first date feels like a first spring bloom.",
+      "I'll keep this evening among my memories of the garden.",
+      "You made our evening feel bright tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring fresh rose tea.",
+      "This first date will stay with me like a rose opening at dawn.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a first spring bloom.",
+      "You made tonight feel bright, and I liked that.",
+      "I'll be here when the next flower opens."
+    ],
+    "streakRecord": [
+      "{streak} passes! The garden is blooming for you.",
+      "A new best of {streak}; the Shire itself saw it.",
+      "You held the rhythm for {streak}. Your rhythm is flourishing.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The garden is blooming for you.",
+      "That {streak}-pass streak belongs in a story about the garden.",
+      "You made {streak} in a row feel like a garden after rain.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; i'll be here when the next flower opens."
+    ],
     "missed": [
       "{hours} hours apart. Even the roses drooped.",
       "You came back. The whole Shire is blooming again.",

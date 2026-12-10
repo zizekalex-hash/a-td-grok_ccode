@@ -34,7 +34,7 @@ The palette button (top of the Recitation drill, beside ✕) or **Options → Di
 
 ## Backup: move everything to another phone
 
-Options → Backup puts everything the game keeps on the device into one file: options, loaded texts, skills and best scores, advanced settings, the Court, Reps and their history, chess, tower defense (with a run in progress) and the narrator.
+Options → Backup puts everything the game keeps on the device into one file: options, loaded texts, skills and best scores, daily Recitation and Recall XP, advanced settings, the Court, Reps and their history, chess, tower defense (with a run in progress) and the narrator.
 
 - **Save a backup:** in the app, Share file (Quick Share, Drive, a chat with yourself, ...) or Save to Documents; in a browser, Save file downloads `azshara-backup-YYYY-MM-DD.json`. Copy as text puts the same file on the clipboard.
 - **Load a backup:** on the other phone, install the APK, open Options → Backup, then Load file (or Paste text). It shows the backup's date, size and what it holds, and asks yes or no. Yes replaces everything the game has on that device and restarts the game, which says "Backup loaded".
@@ -43,6 +43,8 @@ Options → Backup puts everything the game keeps on the device into one file: o
 - How it works: `src/game/backup.ts`. Loading is staged and applied at the next start, before anything reads a save, so nothing still running can write its old save over the backup.
 
 ## Court
+
+The queens now mark a first completed date with a special line and notice. A queen watching also celebrates each new-best streak at the record step; her sheet shows the passes she remembers and your best Court streak.
 
 A small world you walk around by tapping: tap the ground to walk there, a building or spot to walk to its door and open it, a queen to walk up and talk. Nothing to hold, so it suits a tablet.
 
@@ -137,6 +139,8 @@ When a round of reciting is complete (3 phrases of 3 passes, or what you set), t
 Load .txt (title screen, tome, Options → Text) takes one file or several at once. Several are read in turn, in name order (1, 2, 3 ... 10): the shots carry phrases from text 1 until it has been read through, then text 2 takes over, and after the last, text 1 comes back. The field, the binary rain and the core show the text in use. Two sliders in Options → Game set the timing: Pause between phrases (the least time between two phrases on shots, 300 ms to start) and Pause between texts (a break after a text has been read through, before the next one, or the same one again, starts; 2 s to start). Shots inside a pause fly plain; spells always carry a phrase. Loading adds to what is loaded, from any folder and as often as you like: the texts already there stay until you take one out with its ✕ (a text already loaded is not added twice; a different one with a taken name gets a number, "notes (2)"). Pasted text is added the same way. The text in use stays in use. The tome and Options → Text list the loaded texts (one or more): tap one to switch to it now, Next for the next, ✕ to drop one. There is no limit on how many texts are loaded, nor on how long one is: every line is kept (also very short ones, such as "OK." or "Na+"; only lines with no letter or digit are left out), and all of them stay on the device between visits. The one thing that can run out is the app's own storage on the device; the app says so if it does.
 
 ## Rehearse (a tap a phrase)
+
+The bars above the drill tabs show current-level XP and how much remains to the next level. Reset XP is available separately for Recitation and Recall, with a confirmation; resetting Recitation also returns Wake Core strength to level 1. Today's earned XP stays in a daily log on the History tab; it rolls over at local midnight, while lifetime XP and levels stay until you reset a skill.
 
 Recitation drill → Rehearse: your phrases, one tap a rep of the **whole phrase** (a word is a phrase of one). Write them, **Import .txt**, or **Add the loaded text's phrases**; each is kept with its own count. What you write or import is added **a phrase a line** (to start), **a phrase a sentence**, or **all of it one phrase (its lines kept)**: then "abc. Abcd. Abcd.", on one line or three, is one phrase, shown with its line breaks, said, sounded and counted as one (each .txt imported is one phrase); its .txt in the azs-folder keeps its lines too.
 

@@ -180,6 +180,30 @@
       "That was... nice. Don't tell my sister I said so.",
       "Go back to the light, candle. For now."
     ],
+    "firstDate": [
+      "Our first date feels like a secret dream.",
+      "I'll keep this evening among my memories of the shadows.",
+      "You made our evening feel strange tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring another curious question.",
+      "This first date will stay with me like a whisper in the dark.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a secret dream.",
+      "You made tonight feel strange, and I liked that.",
+      "Come back; I have more to wonder about."
+    ],
+    "streakRecord": [
+      "{streak} passes! The shadows saw it first.",
+      "A new best of {streak}; the Void itself saw it.",
+      "You held the rhythm for {streak}. How delightfully persistent.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The shadows saw it first.",
+      "That {streak}-pass streak belongs in a story about the shadows.",
+      "You made {streak} in a row feel like a secret that chose to be found.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; come back; I have more to wonder about."
+    ],
     "missed": [
       "{hours} hours. The void counted each one, whispering your name.",
       "Back from the light? It never keeps you like I do.",

@@ -180,6 +180,30 @@
       "You were magnificent. As was I.",
       "The night is over. My favour is not."
     ],
+    "firstDate": [
+      "Our first date feels like a royal ball beneath the tide.",
+      "I'll keep this evening among my memories of the palace.",
+      "You made our evening feel magnificent tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring a place at my table.",
+      "This first date will stay with me like a jewel set in a crown.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a royal ball beneath the tide.",
+      "You made tonight feel magnificent, and I liked that.",
+      "You may return to the throne room soon."
+    ],
+    "streakRecord": [
+      "{streak} passes! The court shall hear of it.",
+      "A new best of {streak}; the palace itself saw it.",
+      "You held the rhythm for {streak}. Your excellence is noted.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The court shall hear of it.",
+      "That {streak}-pass streak belongs in a story about the palace.",
+      "You made {streak} in a row feel like a crown worn without doubt.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; you may return to the throne room soon."
+    ],
     "missed": [
       "{hours} hours without an audience. Unacceptable. ...I noticed.",
       "You return. The throne room was very quiet.",

@@ -445,7 +445,7 @@ export type CourtGiftKey =
   | "ember"
   | "dagger"
   | "voidshard";
-/** Situations a queen has lines for. {skill}, {level}, {tier}, {need}, {hours}, {rival} and {count} are filled in. */
+/** Situations a queen has lines for. {skill}, {level}, {tier}, {need}, {hours}, {rival}, {count} and {streak} are filled in. */
 export type CourtLineKey =
   | "greet"
   | "locked"
@@ -457,6 +457,10 @@ export type CourtLineKey =
   | "tierUp"
   | "dateStart"
   | "dateEnd"
+  /** Her response to the first completed date. */
+  | "firstDate"
+  /** A new Court record ({streak}). */
+  | "streakRecord"
   /** Back after a long time away ({hours}); jealous of a rival ({rival}); made up again. */
   | "missed"
   | "jealous"
@@ -880,6 +884,8 @@ export interface GameConfig {
     xp: { perLetter: number; perWord: number; perRep: number; phrasePerWord: number };
     streakStep: number;
     streakMax: number;
+    /** A record line is spoken at each new multiple of this many passes. */
+    recordStreakStep: number;
     goldPerWord: number;
     /** Extra XP while a queen watches. */
     watchedBonus: number;

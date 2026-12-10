@@ -145,6 +145,7 @@ export const LINE_FILLS: Partial<Record<LineKey, string[]>> = {
   jealous: ["rival"],
   wish: ["count", "skill"],
   memory: ["count"],
+  streakRecord: ["streak"],
 };
 
 /** Feeding lines also know {count}; asks must use {count} and {phrase}. */

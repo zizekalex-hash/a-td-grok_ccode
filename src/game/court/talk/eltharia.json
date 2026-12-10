@@ -186,6 +186,30 @@
       "Best evening I've had in years. Truly.",
       "Go on home before I ask you to stay. Tomorrow?"
     ],
+    "firstDate": [
+      "Our first date feels like golden lamplight.",
+      "I'll keep this evening among my memories of the hearth.",
+      "You made our evening feel warm tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring honey cakes.",
+      "This first date will stay with me like a little hearthside story.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in golden lamplight.",
+      "You made tonight feel warm, and I liked that.",
+      "I'll save you a seat by the fire."
+    ],
+    "streakRecord": [
+      "{streak} passes! The inn is cheering for you.",
+      "A new best of {streak}; the Gilded Inn itself saw it.",
+      "You held the rhythm for {streak}. You made it look lovely.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The inn is cheering for you.",
+      "That {streak}-pass streak belongs in a story about the hearth.",
+      "You made {streak} in a row feel like a fire that never goes out.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; i'll save you a seat by the fire."
+    ],
     "missed": [
       "{hours} hours! I kept your seat warm the whole time. Don't you dare do that again.",
       "There you are. I set out two cups every night, just in case.",

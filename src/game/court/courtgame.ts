@@ -2477,11 +2477,14 @@ export class CourtGame implements GameBase {
         sfx.bless();
         this.persist();
       } else if (r.type === "end" && s.queen) {
-        this.save.dates[s.queen] += 1;
-        this.addAffection(s.queen, dateBonus(s.wine), true);
+        const q = s.queen;
+        const firstDate = this.save.dates[q] === 0;
+        this.save.dates[q] += 1;
+        this.addAffection(q, dateBonus(s.wine), true);
+        if (firstDate) this.notice(`${C.queens[q].name} will remember your first date`, q);
         this.queenSays(
-          s.queen,
-          "dateEnd",
+          q,
+          firstDate ? "firstDate" : "dateEnd",
           {},
           `Your date with the player just ended beautifully${s.wine ? ", over a bottle of crystal wine" : ""}.`,
         );
@@ -2577,7 +2580,12 @@ export class CourtGame implements GameBase {
     save.skills[s.skill] += r.xp + extra;
     save.gold += r.gold;
     save.stats.reps += 1;
+    const newBestStreak = r.streak > save.stats.bestStreak;
     save.stats.bestStreak = Math.max(save.stats.bestStreak, r.streak);
+    const newRecordMoment =
+      newBestStreak &&
+      r.streak >= C.recordStreakStep &&
+      r.streak % C.recordStreakStep === 0;
     if (elixir) save.elixirReps -= 1;
     const color = STANCE_COLOR[C.skills[s.skill].element === "water" ? "water" : "fire"];
     this.drop(`+${Math.round(r.xp + extra)} ${skillName(s.skill)} XP`, color);
@@ -2600,6 +2608,15 @@ export class CourtGame implements GameBase {
         true,
       );
       save.lastSeen[q] = Date.now();
+      if (newRecordMoment) {
+        this.notice(`A new Court record: ${r.streak} passes in a row`, q);
+        this.queenSays(
+          q,
+          "streakRecord",
+          { streak: r.streak },
+          `The player just set a new Court record with ${r.streak} passes in a row while you watched.`,
+        );
+      }
       const remembered = memoryAt(save.devotion[q], save.devotion[q] + 1);
       save.devotion[q] += 1;
       if (r.streak === H.fierceStreak) this.feel(q, "fierce");
@@ -2613,7 +2630,7 @@ export class CourtGame implements GameBase {
         );
       }
       const at = [3, 5, 10].indexOf(r.streak);
-      if (at >= 0) {
+      if (at >= 0 && !newRecordMoment) {
         // Streak lines rise in three steps (3, 5, 10 in a row): a third of the list each.
         const list = queenLines(s.queen, "streak");
         const step = Math.max(1, Math.floor(list.length / 3));

@@ -33,6 +33,7 @@ export const SAVE_NAMES: Record<string, string> = {
   "azshara-rehearse-v1":
     "The Rehearse tab: its phrases, their counts and the tap's sound and picture",
   "azshara-reader-v1": "The Read tab: its settings and your place in each text",
+  "azshara-drill-daily-xp-v1": "Recitation and Recall XP by day",
   "azshara-legion-v1": "The Legion tab's settings",
   "azshara-postures-v1": "The Postures tab: your postures and every sitting timed",
   "azshara-theme-v1": "The look: theme, your own colours, compact or roomy",

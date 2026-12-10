@@ -179,6 +179,30 @@
       "You set me smouldering. Come back tomorrow.",
       "That was a perfect heat. Go cool off."
     ],
+    "firstDate": [
+      "Our first date feels like a slow flame in a dark forge.",
+      "I'll keep this evening among my memories of the Black Forge.",
+      "You made our evening feel smouldering tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring a design worthy of the forge.",
+      "This first date will stay with me like gold shaped by a patient hand.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a slow flame in a dark forge.",
+      "You made tonight feel smouldering, and I liked that.",
+      "Come back when the embers glow."
+    ],
+    "streakRecord": [
+      "{streak} passes! The forge remembers.",
+      "A new best of {streak}; the Black Forge itself saw it.",
+      "You held the rhythm for {streak}. Your control was exquisite.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. The forge remembers.",
+      "That {streak}-pass streak belongs in a story about the Black Forge.",
+      "You made {streak} in a row feel like a blade drawn in firelight.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; come back when the embers glow."
+    ],
     "missed": [
       "{hours} hours without you. The forge nearly went out.",
       "There you are. I was about to melt something in protest.",

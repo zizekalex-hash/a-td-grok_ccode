@@ -49,10 +49,10 @@ I will give you one JSON file of the game's words. Make it much richer:
   - queen files, "voice": open 25, close 25, warm 12, pet 10, things 12,
     talk 25, feed 10, fed 10, hungry 8, pray 10, prayed 10.
   - queen files, "lines": 10 for each moment (greet, locked, watch, streak,
-    levelUp, gift, giftLoved, tierUp, dateStart, dateEnd, missed, jealous,
-    reconciled, wish, wishDone, memory). "streak" rises in three steps (3, 5
-    and 10 passes in a row): write its lines from impressed to thrilled, in that
-    order, a third each.
+    levelUp, gift, giftLoved, tierUp, dateStart, dateEnd, firstDate,
+    streakRecord, missed, jealous, reconciled, wish, wishDone, memory).
+    "streak" rises in three steps (3, 5 and 10 passes in a row): write its lines
+    from impressed to thrilled, in that order, a third each.
   - shared.json: each topic ask 6 and answer 10; pickupLines 30; each
     presence.lines kind 8; each presence.notices kind 6; each rumors kind 8;
     each bondTalk kind 10; duo and duoReply 20 for each of sister, friend
@@ -117,7 +117,8 @@ Placeholders allowed:
   both {minutes} and "{phrase}"; "prayed" thanks you for one.
 - also in "lines": locked {need}; levelUp {skill} {level} (the skill that just
   levelled); tierUp {tier}; missed {hours}; jealous {rival}; wish {count}
-  {skill}; memory {count}.
+  {skill}; memory {count}; streakRecord {streak}. firstDate has no special
+  placeholders.
 - shared.json "pickupLines": none (what you say to her).
 - shared.json "presence.lines" (what she says when she finds you): seeking,
   lonely, confront, present: {hours} {rival} {passes} {streak} {dates};

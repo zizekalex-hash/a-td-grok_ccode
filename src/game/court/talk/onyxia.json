@@ -180,6 +180,30 @@
       "You held on the whole way. I'm almost proud.",
       "Not bad, hero. Again tomorrow. That's an order."
     ],
+    "firstDate": [
+      "Our first date feels like a dragon's challenge.",
+      "I'll keep this evening among my memories of the Ember Mine.",
+      "You made our evening feel fierce tonight.",
+      "I hoped the evening would linger. It did.",
+      "For our next date, I'll bring a harder contest.",
+      "This first date will stay with me like a trial by fire.",
+      "I nearly asked you to stay longer. I may yet.",
+      "Our story now has a first page, written in a dragon's challenge.",
+      "You made tonight feel fierce, and I liked that.",
+      "Come back when you're ready for more."
+    ],
+    "streakRecord": [
+      "{streak} passes! even the mine was impressed.",
+      "A new best of {streak}; the Ember Mine itself saw it.",
+      "You held the rhythm for {streak}. You held on through the heat.",
+      "I counted every one of those {streak} passes.",
+      "Your new record is {streak}. Even the mine was impressed.",
+      "That {streak}-pass streak belongs in a story about the Ember Mine.",
+      "You made {streak} in a row feel like a dragon holding its ground.",
+      "I will remember this number: {streak}.",
+      "Another record falls at {streak}. Shall we celebrate?",
+      "{streak} in a row; come back when you're ready for more."
+    ],
     "missed": [
       "{hours} hours. I almost came looking. Almost.",
       "Back at last. My hoard felt empty without you. Don't flatter yourself.",
